@@ -1,16 +1,20 @@
-## Hi there 👋
+# 👋 Hi, I'm Eziknmad
 
-<!--
-**Eziknmad/Eziknmad** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+🎯 Aspiring Cybersecurity Analyst | Linux & Python Learner | Security+ Student
 
-Here are some ideas to get you started:
+## 🔐 Focus Areas
+- CompTIA Security+ (in progress)
+- Linux system administration
+- Bash & Python scripting
+- Threat detection and log analysis
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## 📂 Portfolio Projects
+
+### 🔍 [Bash Tools Repository](https://github.com/Eziknmad/bash-tools)
+- Log Analyzer (Bash + Python)
+- SSH brute-force detection
+- Menu-driven Linux Admin Toolkit
+
+## 🚀 Career Goal
+Land a cybersecurity job making $80,000+ by learning 1% every day, building real tools, and creating a strong portfolio.
+
