@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<!-- Declares the document as HTML5 -->
+
+<html lang="en">
+<!-- Starts the HTML document and specifies the language as English -->
+
+<head>
+    <meta charset="utf-8">
+    <!-- Defines character encoding as UTF-8 (supports all characters and symbols) -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the page responsive: scales content to fit all screen sizes -->
+
+    <title>My Journey to Holberton</title>
+    <!-- Sets the title of the page (appears in the browser tab) -->
+
+    <style>
+        /* ====================== GLOBAL HTML & BODY ====================== */
+        html, body {
+            height: 100%; /* Makes the page take full height of the viewport */
+            margin: 0; /* Removes default browser margin */
+            padding: 0; /* Removes default browser padding */
+            display: flex; /* Enables flex layout */
+            flex-direction: column; /* Stacks elements vertically */
+            overflow-x: hidden; /* Prevents horizontal scrollbars */
+        }
+
+        /* ====================== HEADER ====================== */
+        header {
+            background: linear-gradient(135deg, #0077cc, #00b894);
+            /* Creates a diagonal blue-green gradient background */
+            text-align: center; /* Centers all header text */
+            padding: 30px 10px; /* Adds space inside header */
+            color: white; /* Makes text white */
+        }
+
+        header h1 {
+            font-size: 2.8em; /* Large main title */
+            margin: 0; /* Removes default spacing above/below */
+        }
+
+        header p {
+            font-size: 1.2em; /* Subtitle size */
+            margin-top: 10px; /* Adds space above paragraph */
+        }
+
+        /* ====================== NAVIGATION BAR ====================== */
+        nav {
+            margin: 0; /* Removes default margin */
+            background: rgba(20, 20, 20, 0.775); /* Semi-transparent dark background */
+            text-align: center; /* Centers links horizontally */
+            position: relative; /* Positions nav relative to page */
+            padding: 10px; /* Space around nav links */
+            width: 100%; /* Makes nav span full width */
+            transition: transform 3s ease, box-shadow 0.3s ease;
+            /* Smooth hover scaling and shadow effect */
+        }
+
+        nav:hover {
+            transform: scale(1.02); /* Slight zoom effect on hover */
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6); /* Shadow below nav */
+        }
+
+        nav a {
+            margin: 0 25px; /* Space between links */
+            padding: 2px 6px; /* Space around text */
+            font-weight: bold; /* Makes text bold */
+            text-decoration: none; /* Removes underline */
+            color: white; /* Makes link text white */
+            background: rgba(255, 255, 255, 0.035); /* Slight glassy background */
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.25); /* Brightens on hover */
+            color: #00b894; /* Changes text color to green */
+            transform: scale(1.08); /* Slight pop-out effect */
+            box-shadow: 0 4px 15px rgba(0, 255, 200, 0.4); /* Glow effect */
+        }
+
+        nav a::after {
+            content: ""; /* Creates an underline effect */
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0; /* Starts hidden */
+            height: 2px; /* Thin underline */
+            background: #00b894; /* Green underline color */
+            transition: width 0.3 ease; /* Smooth grow animation */
+        }
+
+        nav a:hover::after {
+            width: 100%; /* Expands underline on hover */
+        }
+
+        /* ====================== PAGE CONTENT ====================== */
+        .pagecontent {
+            flex: 1; /* Ensures content stretches to fill space between header & footer */
+        }
+
+        /* ====================== FADE-IN ANIMATION ====================== */
+        .fade-in {
+            opacity: 0; /* Starts invisible */
+            transform: translateY(20px); /* Slightly shifted down */
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            /* Smooth transition for fade and slide */
+        }
+
+        .fade-in.show {
+            opacity: 1; /* Becomes visible */
+            transform: translateY(0); /* Moves to original position */
+        }
+
+        /* ====================== GLASS EFFECT CARD ====================== */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08); /* Transparent white layer */
+            border-radius: 20px; /* Rounded corners */
+            -webkit-backdrop-filter: blur(12px) saturate(150%);
+            backdrop-filter: blur(12px); /* Frosted glass blur */
+            border: 1px solid rgba(255, 255, 255, 0.2) saturate(150%);
+            /* Thin glassy border */
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); /* Soft shadow */
+            color: #fff; /* Default text color (overwritten later) */
+            padding: 40px; /* Inner spacing */
+            max-width: 1200px; /* Max card width */
+            width: 90vw; /* Responsive width (90% of viewport) */
+            margin: 30px auto; /* Centers card on page */
+            text-align: center; /* Centers text */
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 12px 50px rgba(0, 255, 200, 0.4); /* Glow effect */
+            transform: scale(1.02); /* Slight zoom */
+            transition: all 0.3s ease; /* Smooth hover transition */
+        }
+
+        .glass-card h2 {
+            font-size: 2.8em; /* Large section titles */
+            line-height: 1.8; /* Spacing between lines */
+            text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.7); /* Shadow for readability */
+        }
+
+        .glass-card p {
+            font-size: 1.2em; /* Paragraph size */
+            font-weight: bold; /* Makes text bold */
+            line-height: 1.8; /* Comfortable line spacing */
+            color: #333; /* Dark text color */
+            text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.275); /* Light shadow */
+        }
+
+        /* ====================== GRADIENT TEXT ====================== */
+        .gradient-text {
+            font-size: 2.8em; /* Large text size */
+            font-weight: bold; /* Bold */
+            background: linear-gradient(90deg, #0077cc, #00b894, #ff7e5f); /* Color gradient */
+            background-size: 300%; /* Enlarged gradient for movement */
+            -webkit-background-clip: text;
+            background-clip: text; /* Applies gradient to text */
+            color: transparent; /* Hides default text color */
+            animation: gradientShift 4s ease infinite; /* Animates gradient movement */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4); /* Subtle shadow */
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ====================== STAGGERED PARAGRAPH FADE ====================== */
+        .stagger-fade {
+            opacity: 0; /* Starts invisible */
+            transform: translateY(20px); /* Shifted down */
+            animation: staggerFade 1s ease forwards; /* Fade animation */
+        }
+
+        .stagger-fade:nth-child(1) { animation-delay: 0.3s; }
+        .stagger-fade:nth-child(2) { animation-delay: 0.6s; }
+        .stagger-fade:nth-child(3) { animation-delay: 0.9s; }
+
+        @keyframes staggerFade {
+            to {
+                opacity: 1; /* Fades in */
+                transform: translateY(0); /* Returns to position */
+            }
+        }
+
+        /* ====================== TYPEWRITER EFFECT ====================== */
+        .typewriter {
+            display: inline-block;
+            overflow: hidden; /* Hides overflowing text */
+            white-space: nowrap; /* Prevents text wrapping */
+            border-right: 3px solid #0077cc; /* Simulates cursor */
+            width: 0; /* Starts hidden */
+            animation: typing 2.5s steps(30, end) forwards, blink 0.7s step-end infinite;
+            /* Types text, then blinks cursor */
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        /* ====================== BODY & FOOTER ====================== */
+        body {
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+            /* Background image centered & fixed */
+            background-size: cover; /* Stretches image to cover screen */
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #333; /* Dark footer */
+            color: white; /* White text */
+            text-align: center;
+            padding: 20px; /* Inner spacing */
+            margin-top: 0; /* Removes extra spacing */
+            width: 100%;
+        }
+
+        header, nav, footer {
+            width: 100vw; /* Ensures full viewport width */
+            box-sizing: border-box;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <!----- Header ----->
+    <header>
+        <h1 class="typewriter">
+            From Boricua Roots to Global Tech Impact
+        </h1>
+        <!-- Main page title with a "typewriter" effect applied -->
+        
+        <p class="stagger-fade">
+            My name is Kevin Galarza; I'm driven by purpose, powered and technology.
+        </p>
+        <!-- Subtitle text that fades in with the staggered animation -->
+    </header>
+
+    <!----- Navigation ----->
+    <nav>
+        <!-- Navigation bar with links that scroll to sections using their IDs -->
+        <a href="#Me">My Purpose To Code</a>
+        <!-- Anchor link that jumps to the "My Purpose To Code" section -->
+        <a href="#Community">Holberton Community & Aspiration</a>
+        <!-- Anchor link that jumps to the "Holberton Community" section -->
+        <a href="#Code">What Codes Will I learn</a>
+        <!-- Anchor link that jumps to the "What Codes Will I Learn" section -->
+    </nav>
+
+    <!----- Div Section ----->
+    <div class="glass-card">
+        <!-- Container with "glass" visual effect for the sections -->
+
+        <!----- Section Me ----->
+        <section id="Me" class="fade-in">
+            <!-- Section with ID "Me", targeted by nav link. Fade-in animation triggers via JavaScript -->
+            <h2 class="gradient-text">
+                My Purpose To Code
+            </h2>
+            <!-- Section heading styled with animated gradient text effect -->
+
+            <p class="stagger-fade">
+                I believe in a Puerto Rico where technology isn’t just imported—it’s imagined, 
+                developed, and perfected right here at home. Our island is full of talent and 
+                creativity, but too often we are limited to being consumers of technology 
+                instead of its creators. By joining Holberton PR, I see an opportunity to change 
+                that narrative. My goal is to merge my future skills into solutions that directly 
+                impact our communities— whether it’s automating local services to make life easier, 
+                introducing sustainable agricultural technology to reduce our dependence on imports, 
+                or building secure digital ecosystems that empower small businesses to thrive online. 
+                I’m not just pursuing a career in tech; I’m embracing a mission to inspire, educate, 
+                and equip fellow Boricuas with the tools to build a stronger, self-sustaining future. 
+                Together, we can transform Puerto Rico into a hub of innovation where our culture and 
+                resilience fuel technological progress that reaches far beyond our shores.
+            </p>
+            <!-- Paragraph content with a staggered fade-in animation -->
+        </section>
+
+        <!----- Section Community ----->
+        <section id="Community" class="fade-in">
+            <!-- Section for "Holberton Community & Aspiration" with fade-in effect -->
+            <h2 class="gradient-text">
+                Holberton Community & Aspiration
+            </h2>
+            <!-- Gradient-styled section heading -->
+
+            <p class="stagger-fade">
+                Holberton is more than a school—it’s a launchpad for bold ideas and fearless problem 
+                solvers. Its "learn by doing" approach perfectly mirrors how I tackle challenges: 
+                with determination, curiosity, and an eagerness to grow. Puerto Rico doesn’t just 
+                need more coders; it needs innovators who understand our unique struggles and can 
+                create technology that makes a real difference—from improving access to digital tools 
+                in underserved communities to building sustainable systems that support our local 
+                economy. At Holberton PR, I see the perfect place to merge my creativity and hands-on 
+                training into impactful solutions. This is where I will develop the skills not just to 
+                build software, but to uplift Boricuas, empower our island with homegrown talent, and 
+                prove that innovation doesn’t have to come from somewhere else—it can start right here, 
+                with us.
+            </p>
+            <!-- Paragraph describing Holberton's role and goals -->
+        </section>
+
+        <!----- Section Code ----->
+        <section id="Code" class="fade-in">
+            <!-- Third section, fades in when scrolled into view -->
+            <h2 class="gradient-text">
+                What Codes Will I learn
+            </h2>
+            <!-- Section title with gradient animation -->
+
+            <p class="stagger-fade">
+                This project showcases the seamless integration of HTML, CSS, and JavaScript to transform a 
+                simple concept into a polished, interactive, and engaging webpage. With HTML, I built a 
+                strong foundation using semantic elements that clearly organize the content—creating intuitive 
+                navigation menus, structured sections for community goals, and well-defined impact statements 
+                that make the site both user-friendly and accessible. Through CSS, I elevated the design by 
+                applying modern visual techniques: gradient headers that capture attention, glass-like card 
+                effects that add depth, and smooth animations like slide-ins and fade-ins that guide visitors 
+                naturally through the page. Finally, with JavaScript, I brought the site to life—adding 
+                scroll-triggered animations, typewriter text effects, responsive behaviors for different devices, 
+                and interactive hover effects that make the experience feel dynamic and modern.
+
+                Together, these technologies go beyond aesthetics; they demonstrate how web development can 
+                create meaningful digital experiences. From visually telling a story to building responsive 
+                layouts that adapt seamlessly across devices, this project represents not only my growing 
+                technical skills but also my vision for using technology to inform, inspire, and connect people.
+            </p>
+            <!-- Paragraph highlighting skills and use of HTML, CSS, JavaScript -->
+        </section>
+    </div>
+
+    <!----- Footer ----->
+    <footer>
+        <p>
+            2025 Kevin Galarza Arzon | Created with HTML, CSS, and JavaScript
+        </p>
+        <!-- Footer with copyright notice -->
+    </footer>
+
+    <!----- JavaScript for Fade-in Effects ----->
+    <script>
+        // Select all elements that have the "fade-in" class
+        const faders = document.querySelectorAll('.fade-in');
+
+        // Create options for Intersection Observer
+        const appearOptions = { threshold: 0.1 };
+        // threshold: 0.1 means animation triggers when 10% of element is visible
+
+        // Define observer that watches elements when they appear on screen
+        const appearOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return; // Skip if element not in view
+                entry.target.classList.add('show'); // Add the "show" class to trigger CSS animation
+                observer.unobserve(entry.target);   // Stop observing once it's animated
+            });
+        }, appearOptions);
+
+        // Apply observer to each fade-in element
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+    </script>
+</body>
+</html>
